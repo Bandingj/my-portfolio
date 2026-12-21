@@ -12,9 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
+      - run: |
+          node --check public/content.js
+          node --check public/app.js
+          node --check public/cloud.js
+          node -e "JSON.parse(require('node:fs').readFileSync('vercel.json', 'utf8'))"

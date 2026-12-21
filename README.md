@@ -1,68 +1,29 @@
-# Banding Jawara · Cloud & DevOps portfolio
+# Banding Jawara · Cloud Engineering Portfolio
 
-A multi-page portfolio for Banding Drammeh Jawara, based on the content of his existing purple-wave site and CV. It uses Next.js App Router, React, TypeScript, Tailwind CSS, Motion and Lucide. Most pages and all four case studies are prerendered. The contact form uses a server action.
+An independent portfolio project. Open `public/index.html` in a browser to revisit it offline. Keep the HTML, CSS, JavaScript and `assets` folder together. There are no npm dependencies.
 
-## Run locally
-
-Requires Node.js 22 or newer and npm.
+For a local HTTP preview, run this from the project directory:
 
 ```sh
-npm ci
-npm run dev
+python3 -m http.server 8780 --bind 127.0.0.1 --directory public
 ```
 
-Open [the local development site](http://localhost:3000). To test production output, run `npm run build` and `npm start`.
+Open [the local preview](http://127.0.0.1:8780/).
 
-## Content and routes
+## Edit the project
 
-- `/` introduces the portfolio and highlights measured outcomes.
-- `/work` links to four case studies with distinct URLs.
-- `/expertise` groups skills by capability and keeps tool tags aligned.
-- `/about` contains career history, credentials, education and languages.
-- `/contact` links to email, LinkedIn and the original CV.
+- `content.js` contains the experience, case studies, certifications and tools.
+- `index.html` contains the introduction, About section and page structure.
+- `styles.css` defines the color themes, layout and typography.
+- `app.js` controls the filters, case studies, guides, email drafts and release-pipeline demo.
+- `cloud.js` renders the original cloud diagram and its in-browser simulation.
 
-Edit résumé-derived content in `lib/portfolio.ts`. The portrait and original PDF live in `public/`. The PDF contains personal contact information from the supplied résumé. Review both assets before publishing.
+The tool strip cycles through bundled [Devicon](https://devicon.dev/) logos. Pause it using its motion button or hover over it. Browsers set to reduce motion show a static row of badges. Product marks belong to their respective owners; the Devicon license and source are included in the logo folder.
 
-The previous homepage deep links for work, expertise, experience, credentials and contact resolve to the corresponding homepage sections. The two original homepage filenames redirect to the new home route. The downloadable PDF retains its existing public path.
+The simulations use local browser state. The contact form prepares a mail draft for review in the visitor’s email app. The included original résumé contains its original contact details. Review the content and remove the preview’s noindex directive before choosing to publish this project.
 
-## Checks
+The layout and interaction ideas were informed by [Akuphe Cloud](https://akuphecloud.com/). Projects and credentials come from Banding’s CV. Case studies describe employer work at a high level. The project includes no third-party testimonials, project repositories or donation links.
 
-```sh
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
+## Deployment
 
-GitHub Actions runs the same checks. The validation tests cover input limits, invalid addresses and encoding of email draft content.
-
-## Contact
-
-With no environment configuration, the server validates the form and returns an email draft link. The visitor reviews and sends the message from their email app. No provider receives the draft.
-
-For direct email delivery, copy `.env.example` to `.env.local` for local tests, or set the values in Vercel. Configure **all** of the following:
-
-| Variable | Purpose |
-| --- | --- |
-| `RESEND_API_KEY` | Server-side Resend API key. |
-| `CONTACT_FROM_EMAIL` | Sender from a domain verified with Resend. |
-| `CONTACT_TO_EMAIL` | Recipient for inquiries. |
-| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST endpoint. |
-| `UPSTASH_REDIS_REST_TOKEN` | REST credential for contact rate limiting. |
-
-The server validates input, ignores bot submissions through a honeypot, rate limits requests with Redis and sends the message as plain text with the visitor's email as Reply-To. Vercel requests use the hosting platform's forwarded address for per-client limits. Other installations use a shared limit. The site displays a draft link when a provider fails. Direct delivery submits the visitor's contact information to the configured email service.
-
-## Vercel preview and launch
-
-1. Place this project at the root of a repository or set its directory as the Vercel Project Root Directory. Import it as a **Next.js** project and use the standard build settings.
-2. Create and review a Preview Deployment. The default configuration blocks indexing of preview and local builds.
-3. For production, set `SITE_URL` to the canonical HTTPS origin on the approved domain before building. The production origin is used in page metadata, social previews and the sitemap. Preview robots rules stay disallowed on Vercel.
-4. Verify redirects, contact delivery if configured, and the original CV download on the preview before promoting it. Connect the existing domain only after approval. Keep the GitHub Pages or current hosting origin in place until the migration is verified.
-
-No domain is assumed in the source. Add domain-specific redirects only if the existing deployment has additional published paths.
-
-## Design audit
-
-The original page had in-page navigation and strong existing assets. Its work dialog URLs could not be shared as individual case studies, and its content, styles and scripts lived in one file. The rebuild keeps the biographical facts and the original CV, gives each case study a shareable route and groups the site around the questions recruiters and engineering leads are likely to have.
-
-The [CNCF Lunar case study](https://www.cncf.io/case-studies/lunar/) informed the challenge, contribution and result format. [AWS Well-Architected](https://aws.amazon.com/architecture/well-architected/) informed the grouping of infrastructure, security, operations and cost. The previous terminal-style reference was reviewed for how it groups technical capabilities and work examples. The typography, portrait layout, project diagrams and colors were developed for this portfolio.
+Vercel serves the static site from `public/` on the existing portfolio project. Prior page routes redirect to the corresponding sections, and the original CV remains available at its previous address.

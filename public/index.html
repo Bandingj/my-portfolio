@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Banding Drammeh Jawara, Cloud and DevOps Engineer in Germany. AWS infrastructure, automation, security and reliability.">
+  <title>Banding Drammeh Jawara | Cloud &amp; DevOps Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="cloud.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top"><span aria-hidden="true">B<span>J</span></span> Banding Jawara</a>
+      <nav id="menu" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+      <div class="header-actions">
+        <button id="theme" class="icon-button" aria-label="Switch to light mode" type="button"><span aria-hidden="true">◐</span></button>
+        <button id="mobile-nav" class="icon-button" aria-controls="menu" aria-expanded="false" type="button">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <section class="wrap hero" id="top" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Germany · Cloud &amp; DevOps</p>
+        <h1 id="name">Banding<br>Drammeh Jawara</h1>
+        <p class="hero-role" id="specialty">Cloud &amp; DevOps Engineer</p>
+        <p class="intro">I provision AWS environments with Terraform, automate releases, and secure cloud workloads. I bring 6+ years of experience across infrastructure, delivery, and operations.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="button outline resume" href="assets/Banding_Drammeh_Jawara_CV_English.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+          <a class="inline-link" href="https://www.linkedin.com/in/banding-drammeh-jawara-738312225/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="cloud-panel" aria-labelledby="cloud-label">
+        <div class="lab-header"><span id="cloud-label"><i class="dot"></i> Cloud platform simulator</span><span class="lab-meta">AWS · 3 ZONES</span></div>
+        <div class="canvas-wrap">
+          <canvas id="cloud" width="780" height="420" aria-hidden="true"></canvas>
+          <div class="legend"><span><i></i> Routed</span><span><i></i> Filtered</span><span><i></i> Offline</span></div>
+        </div>
+        <figcaption class="lab-bottom">
+          <p>Traffic flows through an edge filter and load balancer to healthy nodes across three availability zones.</p>
+          <div class="lab-actions"><button class="button outline" id="test-traffic" type="button">Send test traffic</button><button class="button outline" id="toggle-node" type="button">Take a node offline</button><button class="icon-button lab-pause" id="cloud-pause" type="button" aria-label="Pause animation" title="Pause animation">Ⅱ</button></div>
+          <p id="cloud-status" class="lab-status" role="status">9 of 9 nodes healthy · 0 test requests filtered</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="tool-band" aria-labelledby="tool-heading">
+      <div class="wrap">
+        <div class="tool-band-top">
+          <h2 id="tool-heading">Tools I work with</h2>
+          <button id="tools-motion" class="button outline tool-motion" type="button" aria-controls="tool-strip" hidden>Pause motion</button>
+        </div>
+        <div class="tool-window" id="tool-strip">
+          <div class="tool-track">
+            <ul class="tool-group" id="tool-badges"></ul>
+            <ul class="tool-group tool-repeat" id="tool-badges-repeat" aria-hidden="true"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="experience">
+      <div class="section-head"><p class="eyebrow">Career history</p><h2>Experience</h2><p>Choose an area to see the work that’s most relevant to your team.</p></div>
+      <div class="role-filters" id="role-filters" aria-label="Filter experience"></div>
+      <p class="sr-only" id="role-status" aria-live="polite"></p>
+      <div id="career" class="career"></div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="wrap about-layout">
+        <figure class="portrait"><img src="assets/portrait.webp" alt="Banding Drammeh Jawara" width="674" height="694" loading="lazy"><figcaption>Banding Drammeh Jawara <span>Germany</span></figcaption></figure>
+        <div class="about-copy">
+          <h2>About me</h2>
+          <p class="about-lead"><strong>I’m a Cloud &amp; DevOps Engineer based in Germany with 6+ years of experience designing, securing, and operating AWS infrastructure.</strong> My work at codecentric AG, Olam, and MTN spans infrastructure as code, automated software delivery, cloud security, and day-to-day operations.</p>
+          <p>At codecentric AG, I used Terraform to standardize AWS networking, compute, databases, and storage across development, staging, and production. I also applied consistent security policies across multiple AWS accounts with AWS Organizations and Control Tower. This work reduced time spent on manual deployments and helped teams maintain a common security and compliance baseline.</p>
+          <p>I build CI/CD pipelines with GitHub Actions and Jenkins and integrate automated quality and security checks before release. I’ve deployed containerized applications to Amazon EKS and configured horizontal pod autoscaling so workloads can respond to changes in demand. At Olam, I brought together Prometheus metrics, Grafana dashboards, and centralized ELK logs to help engineers detect issues earlier and investigate incidents.</p>
+          <p>At MTN, I helped cut release cycles by about half by automating application builds, tests, and deployments. I also supported Kubernetes workloads and contributed to lower AWS costs by helping match resources to workload needs and tracking cloud budgets.</p>
+          <p class="about-principle"><strong>My approach is to define infrastructure in code, check security before release, and use metrics and logs to understand what happens in production.</strong> That gives teams a clear way to review changes, investigate issues, and improve the systems they operate.</p>
+          <dl class="metrics">
+            <div><dt>6+</dt><dd>Years in cloud and DevOps</dd></div>
+            <div><dt>30%</dt><dd>Less manual deployment time</dd></div>
+            <div><dt>20%</dt><dd>Fewer critical security findings</dd></div>
+            <div><dt>≈50%</dt><dd>Shorter release cycles</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects">
+      <div class="section-head"><p class="eyebrow">Case studies</p><h2>Selected projects</h2><p>Explore what I built and the outcomes each project produced.</p></div>
+      <div class="project-filters" id="project-filters" aria-label="Filter projects"></div>
+      <p id="project-count" class="result-count" aria-live="polite"></p>
+      <div class="projects" id="project-grid"></div>
+      <button class="button outline" id="project-more" aria-expanded="false" aria-controls="project-grid" type="button">Show all projects</button>
+      <div class="notes"><h3>Technical notes</h3><div id="guides" class="guide-list"></div></div>
+    </section>
+
+    <section class="section secondary" id="toolkit">
+      <div class="wrap"><div class="section-head"><h2>Toolkit</h2><p>Tools and practices I use to build, release, and operate cloud infrastructure.</p></div>
+        <div class="toolkit-grid" id="toolkit-grid"></div>
+      </div>
+    </section>
+
+    <section class="wrap section credential-section" id="credentials">
+      <div><h2>Certifications</h2><ul class="certificates" id="certificates"></ul></div>
+      <div class="education"><h2>Education &amp; languages</h2><p><strong>B.Sc. Computer Science</strong><br>2015–2020</p><p><strong>English</strong> · Fluent<br><strong>German</strong> · C1</p></div>
+    </section>
+
+    <section class="section secondary" id="contact">
+      <div class="wrap contact-layout">
+        <div class="section-head">
+          <p class="eyebrow">Contact</p><h2>Let’s talk cloud infrastructure.</h2><p>Reach out about a Cloud &amp; DevOps role or an AWS infrastructure project.</p>
+          <div class="contact-links"><a href="mailto:bandingjawara18@gmail.com">bandingjawara18@gmail.com</a><a href="https://www.linkedin.com/in/banding-drammeh-jawara-738312225/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="resume" href="assets/Banding_Drammeh_Jawara_CV_English.pdf" download>Download CV ↓</a></div>
+        </div>
+        <form id="contact-form">
+          <div class="form-pair"><label>Name<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label></div>
+          <label>Subject<input name="subject" required maxlength="140"></label>
+          <label>Message<textarea name="message" rows="5" required minlength="10" maxlength="2000"></textarea></label>
+          <button type="submit" class="button primary">Prepare email draft <span aria-hidden="true">↗</span></button>
+          <p class="form-note" id="draft-status" role="status">Review and send the draft from your email app.</p>
+          <a id="open-draft" class="inline-link" hidden>Open email draft ↗</a>
+        </form>
+      </div>
+    </section>
+
+    <section class="wrap section" id="delivery-lab">
+      <div class="section-head"><p class="eyebrow">Interactive demo</p><h2>Release pipeline</h2><p>Introduce a failed check and watch the simulated release stop before it reaches production.</p></div>
+      <div class="pipeline-panel">
+        <ol class="pipeline" id="pipeline"></ol>
+        <fieldset><legend>Test a release condition</legend>
+          <label><input type="radio" name="fault" value="none" checked> Clean change</label><label><input type="radio" name="fault" value="1"> Missing approval</label><label><input type="radio" name="fault" value="2"> Quality check fails</label><label><input type="radio" name="fault" value="4"> Smoke test fails</label>
+        </fieldset>
+        <div class="lab-actions"><button class="button primary" id="release-run" type="button">Run pipeline</button><button class="button outline" id="release-pause" type="button" disabled>Pause</button></div>
+        <p id="pipeline-status" class="lab-status" role="status">Ready to run. This demo uses simulated events.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>Banding Drammeh Jawara · Cloud &amp; DevOps Engineer</span><a href="#top">Back to top ↑</a></div></footer>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="icon-button dialog-close" aria-label="Close details" type="submit">×</button></form>
+    <div id="dialog-content"></div>
+  </dialog>
+  <noscript><p class="wrap">Enable JavaScript to use the simulations and filters. You can still read the introduction and download the CV.</p></noscript>
+</body>
+</html>
