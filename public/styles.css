@@ -181,7 +181,9 @@ h2 { font-size: clamp(32px,4.2vw,56px); font-weight: 770; }
 .project-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 18px; }
 .project-body h3 { font-size: 24px; }
 .project-body p { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
-.project-body .inline-link { display: flex; align-self: flex-start; padding: 5px 0; margin-top: 7px; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 17px; margin-top: 7px; }
+.project-body .inline-link { display: inline-flex; padding: 5px 0; }
+dialog .project-source { display: inline-block; margin-top: 16px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; margin-block: auto 0; }
 .chips li { font-size: 12px; font-weight: 630; color: var(--muted); border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 3px 7px; }
 #project-more { margin-top: 17px; }

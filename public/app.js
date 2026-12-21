@@ -177,7 +177,16 @@ roleTracks.forEach(([label, track, tone]) => {
 renderCareer("");
 
 const dialog = byId("detail-dialog");
-function openDetails(topic, title, sections, tools = [], flow = []) {
+
+function githubLink(url) {
+  const link = element("a", "View on GitHub ↗", "inline-link project-source");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function openDetails(topic, title, sections, tools = [], flow = [], sourceUrl) {
   const content = byId("dialog-content");
   const heading = element("h2", title);
   heading.id = "dialog-title";
@@ -185,6 +194,7 @@ function openDetails(topic, title, sections, tools = [], flow = []) {
   for (const [label, paragraph] of sections) content.append(element("h3", label), element("p", paragraph));
   if (flow.length) content.append(element("div", flow.join(" → "), "flow"));
   if (tools.length) content.append(chips(tools));
+  if (sourceUrl) content.append(githubLink(sourceUrl));
   dialog.showModal();
 }
 dialog.addEventListener("click", (event) => {
@@ -210,8 +220,11 @@ function projectCard(project) {
   details.setAttribute("aria-label", "Read case study: " + project.title);
   details.addEventListener("click", () => openDetails(project.employer + " / " + project.category, project.title, [
     ["Challenge", project.challenge], ["My contribution", project.contribution], ["Outcome", project.result],
-  ], project.tools, project.flow));
-  content.append(element("h3", project.title), element("p", project.description), chips(project.tools), details);
+  ], project.tools, project.flow, project.githubUrl));
+  const links = element("div", "", "project-actions");
+  links.append(details);
+  if (project.githubUrl) links.append(githubLink(project.githubUrl));
+  content.append(element("h3", project.title), element("p", project.description), chips(project.tools), links);
   card.append(visual, content);
   return card;
 }

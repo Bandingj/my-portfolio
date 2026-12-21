@@ -259,6 +259,34 @@ window.portfolio = {
   ],
   "projects": [
     {
+      "slug": "devsecops-cicd-aws",
+      "category": "Delivery",
+      "theme": "delivery",
+      "employer": "Personal project",
+      "title": "DevSecOps CI/CD Pipeline on AWS",
+      "description": "A Jenkins pipeline for a Next.js community app, with security checks, Docker image publishing, and separate test and production environments on Amazon EKS.",
+      "metric": "Jenkins → EKS",
+      "metricLabel": "Security checks and release automation",
+      "challenge": "Build a repeatable way to deliver a containerized web app and check its dependencies and image before moving to production.",
+      "contribution": "I implemented a Jenkins pipeline with SonarQube, OWASP Dependency-Check, and Trivy. I used Docker and GitHub Container Registry for image publishing and Terraform to define the EKS infrastructure.",
+      "result": "The repository documents a test deployment and a manual approval step before production, with Kubernetes manifests and monitoring and logging examples.",
+      "tools": [
+        "Jenkins",
+        "Docker",
+        "Terraform",
+        "Amazon EKS",
+        "SonarQube",
+        "Trivy"
+      ],
+      "flow": [
+        "Build and check",
+        "Publish container image",
+        "Deploy to test",
+        "Approve production"
+      ],
+      "githubUrl": "https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project/tree/b0cc8cb2c3709718255a9bca3556db1e08dc1902"
+    },
+    {
       "slug": "repeatable-aws-environments",
       "category": "Infrastructure",
       "theme": "infra",
