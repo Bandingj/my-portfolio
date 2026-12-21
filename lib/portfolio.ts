@@ -70,20 +70,26 @@ export type Project = (typeof projects)[number];
 
 export const positions = [
   { employer: "codecentric AG", role: "DevOps Engineer", dates: "Sep 2023 – Present", details: [
-    "Defined AWS environments with Terraform across development, staging and production, cutting manual deployment time by 30%.",
-    "Implemented code quality and security checks in GitHub Actions and Jenkins pipelines with Maven and SonarQube.",
-    "Standardized account guardrails with Control Tower and AWS Organizations. Least-privilege IAM and network safeguards helped reduce critical Security Hub findings by 20%.",
-    "Deployed workloads to EKS with horizontal pod autoscaling and used Prometheus and Grafana to support zero-downtime releases.",
+    "Defined AWS infrastructure with Terraform, including VPC networking, EC2, RDS and S3. Provisioning the same configuration across development, staging and production reduced manual deployment time by 30% and eliminated configuration drift.",
+    "Built CI/CD pipelines with GitHub Actions and Jenkins. Integrated Maven builds and SonarQube quality checks so code and security issues could be addressed before releases.",
+    "Applied least-privilege IAM policies, AWS WAF, Shield and security groups, helping reduce critical Security Hub findings by 20% across multiple AWS accounts.",
+    "Standardized security policies across accounts using AWS Organizations, Control Tower and service control policies, helping the environment pass its compliance audits.",
+    "Containerized applications and deployed them on Amazon EKS. Configured horizontal pod autoscaling so workloads could scale as demand changed.",
+    "Implemented monitoring with Prometheus and Grafana to detect issues early and support releases without downtime.",
   ] },
   { employer: "Olam", role: "Cloud/DevOps Engineer", dates: "Aug 2021 – Aug 2023", details: [
-    "Automated development and test environments with Terraform and maintained Jenkins build, test and deployment workflows.",
-    "Packaged applications with Docker and supported Kubernetes deployments for more consistent releases.",
-    "Combined Prometheus and Grafana with centralized ELK logs to improve issue detection and incident investigation.",
+    "Built and provisioned AWS infrastructure with Terraform so development and test environments could be recreated consistently.",
+    "Developed and maintained Jenkins pipelines to automate application builds, tests and deployments.",
+    "Packaged applications with Docker and supported Kubernetes deployments, improving consistency across development and deployment environments.",
+    "Set up Prometheus metrics and Grafana dashboards to track workloads and detect issues earlier.",
+    "Centralized application and infrastructure logs with the ELK Stack so teams could investigate incidents from a shared source.",
   ] },
   { employer: "MTN", role: "Junior Cloud Engineer", dates: "Aug 2020 – Jul 2021", details: [
-    "Supported AWS compute, storage, networking and IAM, and helped scale Kubernetes workloads.",
-    "Automated builds, tests and deployments through Jenkins and GitHub Actions, cutting release cycles by approximately 50%.",
-    "Supported security checks, helped rightsize cloud resources and monitored budgets, contributing to approximately 20% in cloud cost savings.",
+    "Supported the setup and maintenance of AWS resources, including EC2 instances, S3 storage, IAM and networking components.",
+    "Built and maintained Jenkins and GitHub Actions pipelines that automated builds, tests and deployments, shortening release cycles by about 50%.",
+    "Helped deploy and scale Kubernetes workloads to maintain application availability as demand changed.",
+    "Worked with security teams to apply IAM policies, scan for vulnerabilities and run compliance checks.",
+    "Helped match resource sizes to usage and track cloud budgets, contributing to approximately 20% in cloud cost savings.",
   ] },
 ];
 
