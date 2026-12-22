@@ -287,6 +287,33 @@ window.portfolio = {
       "githubUrl": "https://github.com/Bandingj/DevSecOps-Realworld-CICD-Project/tree/b0cc8cb2c3709718255a9bca3556db1e08dc1902"
     },
     {
+      "slug": "multi-microservices-application",
+      "category": "Delivery",
+      "theme": "delivery",
+      "employer": "Personal project",
+      "title": "Multi-Microservices Application on AWS",
+      "description": "An online storefront with 11 microservices, a Jenkins multibranch pipeline, and a deployment runbook for Amazon EKS.",
+      "metric": "11 microservices",
+      "metricLabel": "Container builds and Kubernetes deployments",
+      "challenge": "Coordinate builds and releases for the services behind the storefront, cart, checkout, and fulfillment.",
+      "contribution": "I maintain the GitHub repository and its step-by-step guide for configuring Jenkins, building Docker images, and deploying to test and production environments on Amazon EKS.",
+      "result": "The repository includes service source code, Kubernetes manifests, architecture diagrams, and documented test and production rollout steps.",
+      "tools": [
+        "Jenkins",
+        "Docker",
+        "Kubernetes",
+        "Amazon EKS",
+        "Terraform"
+      ],
+      "flow": [
+        "Build each service",
+        "Check and publish images",
+        "Deploy to EKS test",
+        "Roll out to production"
+      ],
+      "githubUrl": "https://github.com/Bandingj/multi-microservices-application-project#readme"
+    },
+    {
       "slug": "repeatable-aws-environments",
       "category": "Infrastructure",
       "theme": "infra",
