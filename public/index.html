@@ -28,10 +28,20 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span> Germany · Cloud &amp; DevOps</p>
         <h1 id="name">Banding<br>Drammeh Jawara</h1>
-        <p class="hero-role" id="specialty">Cloud &amp; DevOps Engineer</p>
+        <div class="specialty-line">
+          <p class="hero-role" id="specialty">
+            <span data-track="security">Cloud Security &amp; Reliability</span>
+            <span data-track="database" aria-hidden="true">Database Infrastructure</span>
+            <span data-track="iac" aria-hidden="true">Infrastructure as Code</span>
+            <span data-track="delivery" aria-hidden="true">CI/CD &amp; Automation</span>
+            <span data-track="platform" aria-hidden="true">Platform Engineering</span>
+            <span data-track="cloud" aria-hidden="true">Cloud Engineering</span>
+          </p>
+          <button class="icon-button specialty-motion" id="specialty-motion" type="button" aria-controls="specialty" aria-label="Pause specialty rotation" title="Pause specialty rotation" hidden><span aria-hidden="true">Ⅱ</span></button>
+        </div>
         <p class="intro">I provision AWS environments with Terraform, automate releases, and secure cloud workloads. I bring 6+ years of experience across infrastructure, delivery, and operations.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="#contact">Hire me <span aria-hidden="true">↗</span></a>
           <a class="button outline resume" href="assets/Banding_Drammeh_Jawara_CV_English.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
           <a class="inline-link" href="https://www.linkedin.com/in/banding-drammeh-jawara-738312225/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
@@ -65,10 +75,15 @@
       </div>
     </section>
 
-    <section class="wrap section" id="experience">
-      <div class="section-head"><p class="eyebrow">Career history</p><h2>Experience</h2><p>Choose an area to see the work that’s most relevant to your team.</p></div>
-      <div class="role-filters" id="role-filters" aria-label="Filter experience"></div>
-      <p class="sr-only" id="role-status" aria-live="polite"></p>
+    <section class="wrap section" id="experience" aria-labelledby="experience-title">
+      <div class="hiring-picker">
+        <div class="section-head"><h2 id="hiring-title">What are you hiring for?</h2><p>Choose a role to see the experience that fits your team.</p></div>
+        <div class="role-filters" id="role-filters" role="group" aria-labelledby="hiring-title"></div>
+      </div>
+      <div class="experience-heading">
+        <h2 id="experience-title">Experience</h2>
+        <p class="result-count" id="role-status" role="status"></p>
+      </div>
       <div id="career" class="career"></div>
     </section>
 

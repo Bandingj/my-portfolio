@@ -55,31 +55,40 @@ const sectionMonitor = new IntersectionObserver((changes) => {
 }, { rootMargin: "-15% 0px -65% 0px" });
 navLinks.forEach((link) => sectionMonitor.observe(document.querySelector(link.hash)));
 
-const specialties = ["Cloud & DevOps Engineer", "AWS Infrastructure & IaC", "Cloud Security & Reliability"];
-const specialty = byId("specialty");
+const specialties = [...byId("specialty").children];
+const specialtyMotion = byId("specialty-motion");
 let specialtyIndex = 0;
 let specialtyTimer;
+let specialtyPaused = false;
 function rotateSpecialty() {
   clearInterval(specialtyTimer);
-  if (reducedMotion.matches || document.hidden) return;
+  specialtyMotion.hidden = reducedMotion.matches;
+  if (reducedMotion.matches || document.hidden || specialtyPaused) return;
   specialtyTimer = setInterval(() => {
+    specialties[specialtyIndex].setAttribute("aria-hidden", "true");
     specialtyIndex = (specialtyIndex + 1) % specialties.length;
-    specialty.textContent = specialties[specialtyIndex];
-    specialty.classList.remove("enter");
-    requestAnimationFrame(() => specialty.classList.add("enter"));
-  }, 4600);
+    specialties[specialtyIndex].removeAttribute("aria-hidden");
+  }, 3500);
 }
+specialtyMotion.addEventListener("click", () => {
+  specialtyPaused = !specialtyPaused;
+  const label = specialtyPaused ? "Resume specialty rotation" : "Pause specialty rotation";
+  specialtyMotion.setAttribute("aria-label", label);
+  specialtyMotion.title = label;
+  specialtyMotion.firstElementChild.textContent = specialtyPaused ? "▶" : "Ⅱ";
+  rotateSpecialty();
+});
 rotateSpecialty();
 reducedMotion.addEventListener("change", rotateSpecialty);
 document.addEventListener("visibilitychange", rotateSpecialty);
 
 const roleTracks = [
-  ["All experience", "", "#78ebc5"],
-  ["Platform engineering", "Platform", "#a9a8ff"],
-  ["DevSecOps & security", "Security", "#ffae91"],
-  ["Cloud engineering", "Cloud", "#75c5ff"],
-  ["DevOps & delivery", "DevOps", "#f7cb75"],
-  ["Site reliability", "Reliability", "#54dcc9"],
+  ["All experience", "", "all", ""],
+  ["Platform engineering", "Platform", "platform", "terraform"],
+  ["DevSecOps & cloud security", "Security", "security", "sonarqube"],
+  ["Cloud engineering", "Cloud", "cloud", "aws"],
+  ["DevOps & delivery", "DevOps", "delivery", "jenkins"],
+  ["Site reliability", "Reliability", "reliability", "prometheus"],
 ];
 const toolBadges = [
   ["AWS", "aws"], ["Terraform", "terraform"], ["GitHub", "github"], ["Jenkins", "jenkins"],
@@ -127,17 +136,10 @@ const toolObserver = new IntersectionObserver(([entry]) => {
 toolObserver.observe(toolWindow);
 updateToolMotion();
 
-function filterButton(label, active, tone) {
-  const button = element("button", "", "filter");
+function filterButton(label, active) {
+  const button = element("button", label, "filter");
   button.type = "button";
   button.setAttribute("aria-pressed", String(active));
-  if (tone) {
-    button.style.setProperty("--filter", tone);
-    const dot = element("i");
-    dot.setAttribute("aria-hidden", "true");
-    button.append(dot);
-  }
-  button.append(document.createTextNode(label));
   return button;
 }
 
@@ -145,9 +147,11 @@ function markSelected(container, selected) {
   container.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button === selected)));
 }
 
-function renderCareer(track) {
-  const list = byId("career");
-  list.replaceChildren();
+const career = byId("career");
+const roleFilters = byId("role-filters");
+function renderCareer(track, color = "all") {
+  career.dataset.track = color;
+  career.replaceChildren();
   let total = 0;
   positions.forEach((job) => {
     const relevant = job.details.filter((entry) => !track || entry.tracks.includes(track));
@@ -159,19 +163,32 @@ function renderCareer(track) {
     const bullets = element("ul");
     relevant.forEach((entry) => bullets.append(element("li", entry.text)));
     article.append(header, bullets);
-    list.append(article);
+    career.append(article);
   });
-  const summary = `${total} responsibilities across ${list.children.length} roles`;
+  const summary = `${total} responsibilities across ${career.children.length} roles`;
   byId("role-status").textContent = summary;
 }
 
-roleTracks.forEach(([label, track, tone]) => {
-  const filters = byId("role-filters");
-  const button = filterButton(label, !track, tone);
-  filters.append(button);
+roleTracks.forEach(([label, track, color, logo]) => {
+  const button = filterButton(label, !track);
+  button.dataset.track = color;
+  const icon = element("span", "", "role-icon");
+  icon.setAttribute("aria-hidden", "true");
+  if (logo) {
+    const image = element("img");
+    image.src = `assets/tool-logos/${logo}.png`;
+    image.alt = "";
+    image.width = 20;
+    image.height = 20;
+    icon.append(image);
+  } else {
+    icon.textContent = "BJ";
+  }
+  button.prepend(icon);
+  roleFilters.append(button);
   button.addEventListener("click", () => {
-    markSelected(filters, button);
-    renderCareer(track);
+    markSelected(roleFilters, button);
+    renderCareer(track, color);
   });
 });
 renderCareer("");
