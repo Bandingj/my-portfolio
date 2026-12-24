@@ -1,400 +1,244 @@
 "use strict";
 
-const { person, projects, positions, capabilities, certifications } = window.portfolio;
-const byId = (id) => document.getElementById(id);
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-function element(name, text, className) {
-  const node = document.createElement(name);
-  if (text) node.textContent = text;
-  if (className) node.className = className;
-  return node;
+const theme = document.documentElement;
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+try {
+  theme.dataset.mode = localStorage.getItem("cloud-lab-theme") === "light" ? "light" : "dark";
+} catch {
+  // The default theme works even when local storage is unavailable.
 }
-
-function chips(values) {
-  const list = element("ul", "", "chips");
-  values.forEach((value) => list.append(element("li", value)));
-  return list;
-}
-
-const themeButton = byId("theme");
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
-}
-try { applyTheme(localStorage.getItem("cloud-lab-theme") === "light" ? "light" : "dark"); } catch { applyTheme("dark"); }
-themeButton.addEventListener("click", () => {
-  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(theme);
-  try { localStorage.setItem("cloud-lab-theme", theme); } catch { /* The theme is still applied for this visit. */ }
+document.querySelector(".bar .mode").addEventListener("click", () => {
+  const mode = theme.dataset.mode === "dark" ? "light" : "dark";
+  theme.dataset.mode = mode;
+  try {
+    localStorage.setItem("cloud-lab-theme", mode);
+  } catch {
+    // The change still applies to the current page.
+  }
 });
 
-const menu = byId("menu");
-const menuButton = byId("mobile-nav");
+const menu = document.getElementById("menu");
+const menuButton = document.querySelector(".bar .menu");
 function setMenu(open) {
   menu.classList.toggle("open", open);
   menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.textContent = open ? "Close" : "Menu";
 }
-menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
-menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
-document.addEventListener("keydown", (event) => {
+menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", () => setMenu(false));
+document.querySelector(".bar").addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.classList.contains("open")) {
     setMenu(false);
     menuButton.focus();
   }
 });
-const navLinks = [...menu.querySelectorAll("a")];
-const sectionMonitor = new IntersectionObserver((changes) => {
-  for (const change of changes) {
-    if (!change.isIntersecting) continue;
-    navLinks.forEach((link) => {
-      if (link.hash === "#" + change.target.id) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+document.querySelector(".year").textContent = String(new Date().getFullYear());
+
+const roleTitles = [...document.querySelectorAll(".roles > [aria-hidden=true]")];
+let currentTitle = 0;
+let titleTimer;
+function syncTitleMotion() {
+  clearInterval(titleTimer);
+  if (motionPreference.matches || roleTitles.length < 2) return;
+  titleTimer = setInterval(() => {
+    const nextTitle = (currentTitle + 1) % roleTitles.length;
+    roleTitles.forEach((title, index) => {
+      title.classList.toggle("now", index === nextTitle);
+      title.classList.toggle("past", index === currentTitle);
     });
-  }
-}, { rootMargin: "-15% 0px -65% 0px" });
-navLinks.forEach((link) => sectionMonitor.observe(document.querySelector(link.hash)));
-
-const specialties = [...byId("specialty").children];
-const specialtyMotion = byId("specialty-motion");
-let specialtyIndex = 0;
-let specialtyTimer;
-let specialtyPaused = false;
-function rotateSpecialty() {
-  clearInterval(specialtyTimer);
-  specialtyMotion.hidden = reducedMotion.matches;
-  if (reducedMotion.matches || document.hidden || specialtyPaused) return;
-  specialtyTimer = setInterval(() => {
-    specialties[specialtyIndex].setAttribute("aria-hidden", "true");
-    specialtyIndex = (specialtyIndex + 1) % specialties.length;
-    specialties[specialtyIndex].removeAttribute("aria-hidden");
-  }, 3500);
+    currentTitle = nextTitle;
+  }, 2600);
 }
-specialtyMotion.addEventListener("click", () => {
-  specialtyPaused = !specialtyPaused;
-  const label = specialtyPaused ? "Resume specialty rotation" : "Pause specialty rotation";
-  specialtyMotion.setAttribute("aria-label", label);
-  specialtyMotion.title = label;
-  specialtyMotion.firstElementChild.textContent = specialtyPaused ? "▶" : "Ⅱ";
-  rotateSpecialty();
-});
-rotateSpecialty();
-reducedMotion.addEventListener("change", rotateSpecialty);
-document.addEventListener("visibilitychange", rotateSpecialty);
+syncTitleMotion();
+motionPreference.addEventListener("change", syncTitleMotion);
 
-const roleTracks = [
-  ["All experience", "", "all", ""],
-  ["Platform engineering", "Platform", "platform", "terraform"],
-  ["DevSecOps & cloud security", "Security", "security", "sonarqube"],
-  ["Cloud engineering", "Cloud", "cloud", "aws"],
-  ["DevOps & delivery", "DevOps", "delivery", "jenkins"],
-  ["Site reliability", "Reliability", "reliability", "prometheus"],
-];
-const toolBadges = [
-  ["AWS", "aws"], ["Terraform", "terraform"], ["GitHub", "github"], ["Jenkins", "jenkins"],
-  ["Kubernetes", "kubernetes"], ["Docker", "docker"], ["GitHub Actions", "github-actions"],
-  ["Ansible", "ansible"], ["Prometheus", "prometheus"], ["Grafana", "grafana"],
-  ["SonarQube", "sonarqube"], ["Python", "python"], ["Bash", "bash"], ["Linux", "linux"],
+function node(tag, value = "", className = "") {
+  const result = document.createElement(tag);
+  if (value) result.textContent = value;
+  if (className) result.className = className;
+  return result;
+}
+
+const hiringTracks = [
+  { id: "platform", tag: "Platform", label: "Platform engineering" },
+  { id: "security", tag: "Security", label: "DevSecOps and cloud security" },
+  { id: "cloud", tag: "Cloud", label: "Cloud engineering" },
+  { id: "devops", tag: "DevOps", label: "DevOps" },
+  { id: "sre", tag: "Reliability", label: "Site reliability" },
 ];
 
-function createToolBadge([label, slug], index) {
-  const item = element("li", "", "tool-label");
-  const mark = element("span", "", "tool-icon");
-  mark.style.setProperty("--lift-delay", `${-index * .34}s`);
-  const image = element("img");
-  image.src = `assets/tool-logos/${slug}.png`;
-  image.alt = "";
-  image.width = 23;
-  image.height = 23;
-  image.decoding = "async";
-  mark.append(image);
-  item.append(mark, element("span", label));
-  return item;
-}
-
-const toolList = byId("tool-badges");
-const toolRepeat = byId("tool-badges-repeat");
-const toolWindow = byId("tool-strip");
-const toolMotion = byId("tools-motion");
-toolList.replaceChildren(...toolBadges.map(createToolBadge));
-toolRepeat.replaceChildren(...Array.from(toolList.children, (badge) => badge.cloneNode(true)));
-
-let pausedTools = false;
-function updateToolMotion() {
-  toolMotion.hidden = reducedMotion.matches;
-  toolWindow.dataset.paused = String(pausedTools);
-  toolMotion.textContent = pausedTools ? "Play motion" : "Pause motion";
-}
-toolMotion.addEventListener("click", () => {
-  pausedTools = !pausedTools;
-  updateToolMotion();
-});
-reducedMotion.addEventListener("change", updateToolMotion);
-const toolObserver = new IntersectionObserver(([entry]) => {
-  toolWindow.dataset.visible = String(entry.isIntersecting);
-});
-toolObserver.observe(toolWindow);
-updateToolMotion();
-
-function filterButton(label, active) {
-  const button = element("button", label, "filter");
-  button.type = "button";
-  button.setAttribute("aria-pressed", String(active));
-  return button;
-}
-
-function markSelected(container, selected) {
-  container.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button === selected)));
-}
-
-const career = byId("career");
-const roleFilters = byId("role-filters");
-function renderCareer(track, color = "all") {
-  career.dataset.track = color;
-  career.replaceChildren();
-  let total = 0;
-  positions.forEach((job) => {
-    const relevant = job.details.filter((entry) => !track || entry.tracks.includes(track));
-    if (!relevant.length) return;
-    total += relevant.length;
-    const article = element("article");
-    const header = element("div");
-    header.append(element("time", job.dates), element("h3", job.role), element("p", job.employer));
-    const bullets = element("ul");
-    relevant.forEach((entry) => bullets.append(element("li", entry.text)));
-    article.append(header, bullets);
-    career.append(article);
-  });
-  const summary = `${total} responsibilities across ${career.children.length} roles`;
-  byId("role-status").textContent = summary;
-}
-
-roleTracks.forEach(([label, track, color, logo]) => {
-  const button = filterButton(label, !track);
-  button.dataset.track = color;
-  const icon = element("span", "", "role-icon");
-  icon.setAttribute("aria-hidden", "true");
-  if (logo) {
-    const image = element("img");
-    image.src = `assets/tool-logos/${logo}.png`;
-    image.alt = "";
-    image.width = 20;
-    image.height = 20;
-    icon.append(image);
-  } else {
-    icon.textContent = "BJ";
+function setupPortfolio({ person, positions, capabilities, certifications }) {
+  const tools = [
+    ["AWS", "aws"], ["Kubernetes", "kubernetes"], ["Terraform", "terraform"],
+    ["Docker", "docker"], ["Jenkins", "jenkins"], ["GitHub Actions", "github"],
+    ["Ansible", "ansible"], ["Prometheus", "prometheus"], ["Grafana", "grafana"],
+    ["Python", "python"], ["Linux", "linux"], ["Bash", "bash"],
+    ["CloudFormation", "cloudformation"], ["Git", "git"], ["DevSecOps", "devsecops"],
+    ["Cloud security", "cloud-security"], ["Databases", "database"],
+    ["Cost optimization", "cost-optimization"], ["Infrastructure design", "infrastructure-design"],
+  ];
+  const marquee = document.getElementById("tools");
+  const toolList = node("ul");
+  for (const [label, icon] of tools) {
+    const item = node("li");
+    const logo = new Image(34, 34);
+    logo.src = `assets/icons/${icon}.svg`;
+    logo.alt = "";
+    item.append(logo, label);
+    toolList.append(item);
   }
-  button.prepend(icon);
-  roleFilters.append(button);
-  button.addEventListener("click", () => {
-    markSelected(roleFilters, button);
-    renderCareer(track, color);
-  });
-});
-renderCareer("");
+  const repeatedList = toolList.cloneNode(true);
+  repeatedList.setAttribute("aria-hidden", "true");
+  marquee.append(toolList, repeatedList);
 
-const dialog = byId("detail-dialog");
-
-function githubLink(url) {
-  const link = element("a", "View on GitHub ↗", "inline-link project-source");
-  link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  return link;
-}
-
-function openDetails(topic, title, sections, tools = [], flow = [], sourceUrl) {
-  const content = byId("dialog-content");
-  const heading = element("h2", title);
-  heading.id = "dialog-title";
-  content.replaceChildren(element("p", topic, "eyebrow"), heading);
-  for (const [label, paragraph] of sections) content.append(element("h3", label), element("p", paragraph));
-  if (flow.length) content.append(element("div", flow.join(" → "), "flow"));
-  if (tools.length) content.append(chips(tools));
-  if (sourceUrl) content.append(githubLink(sourceUrl));
-  dialog.showModal();
-}
-dialog.addEventListener("click", (event) => {
-  if (event.target !== dialog) return;
-  const box = dialog.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-});
-
-const projectGrid = byId("project-grid");
-const showMore = byId("project-more");
-const projectGroups = ["All", ...new Set(projects.map((project) => project.category))];
-let group = "All";
-let expanded = false;
-
-function projectCard(project) {
-  const card = element("article", "", "project");
-  const visual = element("div", "", "project-top");
-  visual.dataset.tone = project.theme;
-  visual.append(element("small", project.category), element("strong", project.metric));
-  const content = element("div", "", "project-body");
-  const details = element("button", "Read case study ↗", "inline-link");
-  details.type = "button";
-  details.setAttribute("aria-label", "Read case study: " + project.title);
-  details.addEventListener("click", () => openDetails(project.employer + " / " + project.category, project.title, [
-    ["Challenge", project.challenge], ["My contribution", project.contribution], ["Outcome", project.result],
-  ], project.tools, project.flow, project.githubUrl));
-  const links = element("div", "", "project-actions");
-  links.append(details);
-  if (project.githubUrl) links.append(githubLink(project.githubUrl));
-  content.append(element("h3", project.title), element("p", project.description), chips(project.tools), links);
-  card.append(visual, content);
-  return card;
-}
-
-function renderProjects() {
-  const filtered = projects.filter((project) => group === "All" || project.category === group);
-  const initialCount = 3;
-  const shown = expanded ? filtered : filtered.slice(0, initialCount);
-  projectGrid.replaceChildren(...shown.map(projectCard));
-  byId("project-count").textContent = `Showing ${shown.length} of ${filtered.length} case studies`;
-  showMore.hidden = filtered.length <= initialCount;
-  showMore.textContent = expanded ? "Show fewer projects" : `Show all ${filtered.length} projects`;
-  showMore.setAttribute("aria-expanded", String(expanded));
-}
-
-projectGroups.forEach((category) => {
-  const filters = byId("project-filters");
-  const total = category === "All" ? projects.length : projects.filter((project) => project.category === category).length;
-  const button = filterButton(category, category === group);
-  button.append(element("small", String(total)));
-  filters.append(button);
-  button.addEventListener("click", () => {
-    markSelected(filters, button);
-    group = category;
-    expanded = false;
-    renderProjects();
-  });
-});
-showMore.addEventListener("click", () => {
-  expanded = !expanded;
-  renderProjects();
-});
-renderProjects();
-
-const notes = [
-  { title: "Keep AWS environments consistent", sections: [
-    ["Start with shared definitions", "Define the network, compute, and storage in one maintainable set of Terraform definitions. Supply environment-specific values explicitly."],
-    ["Review changes before applying", "Inspect the plan in a code review and separate each environment’s state and access. Check that the intended changes match the deployment target."],
-  ] },
-  { title: "Decide what should block a release", sections: [
-    ["Define the checks", "Make builds and tests repeatable and agree on which quality failures prevent changes from reaching production."],
-    ["Make the outcome visible", "Keep a record of the failed check and its result. After remediation, run the checks again and verify the deployed service."],
-  ] },
-  { title: "Combine metrics with searchable logs", sections: [
-    ["Start with service health", "Look at error rate, latency, throughput, and resource utilization before investigating individual components."],
-    ["Use logs for context", "Record structured events and keep application and infrastructure logs searchable by environment and timestamp."],
-  ] },
-];
-notes.forEach(({ title, sections }) => {
-  const button = element("button", title + " ↗", "inline-link");
-  button.type = "button";
-  button.addEventListener("click", () => openDetails("Technical note", title, sections));
-  byId("guides").append(button);
-});
-
-capabilities.forEach(({ title, description, tools }) => {
-  const card = element("article");
-  card.append(element("h3", title), element("p", description), chips(tools));
-  byId("toolkit-grid").append(card);
-});
-certifications.forEach(({ name, issuer }) => {
-  const item = element("li");
-  item.append(element("strong", name), element("span", issuer));
-  byId("certificates").append(item);
-});
-
-const contact = byId("contact-form");
-contact.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(contact);
-  const name = data.get("name").trim();
-  const subject = data.get("subject").trim();
-  const message = data.get("message").trim();
-  if (name.length < 2 || !subject || message.length < 10) {
-    byId("draft-status").textContent = "Enter your name, a subject, and at least 10 characters in the message.";
-    return;
+  const capabilityTracks = {
+    infrastructure: "cloud", delivery: "devops", containers: "platform",
+    security: "security", monitoring: "sre", automation: "devops",
+  };
+  const toolkit = document.getElementById("toolkit-items");
+  for (const capability of capabilities) {
+    const row = node("div", "", `on-${capabilityTracks[capability.id]}`);
+    row.dataset.track = capabilityTracks[capability.id];
+    const description = node("dd");
+    description.append(node("p", capability.description, "what"), node("p", capability.tools.join(", ")));
+    row.append(node("dt", capability.title), description);
+    toolkit.append(row);
   }
-  const body = `${message}\n\n${name}\n${data.get("email").trim()}`;
-  const link = byId("open-draft");
-  link.href = `mailto:${person.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  link.hidden = false;
-  byId("draft-status").textContent = "Your email draft is ready.";
-  link.focus();
-});
-contact.addEventListener("input", () => {
-  byId("open-draft").hidden = true;
-  byId("draft-status").textContent = "Review and send the draft from your email app.";
-});
 
-const phases = ["Commit", "Review", "Quality gate", "Deploy", "Smoke tests", "Live"];
-const stageNodes = phases.map((name) => {
-  const node = element("li", name);
-  node.append(element("span", "Waiting"));
-  byId("pipeline").append(node);
-  return node;
-});
-const pipelineRun = byId("release-run");
-const pipelinePause = byId("release-pause");
-const pipelineStatus = byId("pipeline-status");
-let timer;
-let step = 0;
-let failure = -1;
-let paused = false;
-
-function stageStatus(index, value, state) {
-  stageNodes[index].dataset.state = state;
-  stageNodes[index].querySelector("span").textContent = value;
-}
-
-function finishPipeline(message) {
-  clearTimeout(timer);
-  pipelineStatus.textContent = message;
-  pipelinePause.disabled = true;
-  pipelinePause.textContent = "Pause";
-}
-
-function runStep() {
-  stageStatus(step, "Running", "running");
-  pipelineStatus.textContent = `${phases[step]} in progress.`;
-  timer = setTimeout(() => {
-    if (step === failure) {
-      stageStatus(step, "Blocked", "blocked");
-      const message = step === 4 ? "Smoke tests failed. The simulated release was rolled back." : `Release stopped at ${phases[step].toLowerCase()}. No deployment was made.`;
-      finishPipeline(message);
-    } else {
-      stageStatus(step, "Passed", "pass");
-      step += 1;
-      if (step === phases.length) finishPipeline("All checks passed. The simulated release is live.");
-      else runStep();
+  const issuers = new Set(certifications.map(({ issuer }) => issuer));
+  for (const issuer of issuers) {
+    const certificates = certifications.filter((item) => item.issuer === issuer);
+    const group = node("div");
+    const list = node("ul");
+    for (const certificate of certificates) {
+      const row = node("li");
+      row.append(node("strong", certificate.name));
+      list.append(row);
     }
-  }, 520);
+    group.append(node("h3", issuer), list);
+    document.getElementById("certificate-groups").append(group);
+  }
+
+  const site = document.querySelector(".site");
+  const picker = document.querySelector(".picker");
+  const controls = document.getElementById("hiring-tracks");
+  const career = document.getElementById("career");
+  const riding = document.querySelector(".riding");
+  const reset = riding.querySelector("button");
+  const trackForTag = Object.fromEntries(hiringTracks.map(({ id, tag }) => [tag, id]));
+  let activeTrack = null;
+  let pickerAboveScreen = false;
+
+  function showResetButton() {
+    const visible = Boolean(activeTrack && pickerAboveScreen);
+    riding.classList.toggle("show", visible);
+    riding.setAttribute("aria-hidden", String(!visible));
+    reset.tabIndex = visible ? 0 : -1;
+  }
+
+  function showTrack(selected) {
+    activeTrack = selected;
+    site.className = selected ? `site choosing on-${selected.id}` : "site";
+    riding.firstElementChild.textContent = selected?.label ?? "";
+    riding.firstElementChild.className = selected ? `on-${selected.id}` : "";
+    showResetButton();
+
+    for (const button of controls.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.lineLabel === selected?.id));
+    }
+    for (const row of toolkit.children) {
+      row.classList.toggle("off", Boolean(selected && row.dataset.track !== selected.id));
+    }
+
+    career.replaceChildren();
+    let visiblePoints = 0;
+    positions.forEach((position, index) => {
+      const article = node("article", "", `job ${index % 2 ? "route-left" : "route-right"}`);
+      const points = selected ? position.details.filter((point) => point.tracks.includes(selected.tag)) : position.details;
+      const tags = new Set(position.details.flatMap((point) => point.tracks));
+      article.dataset.job = "";
+      article.dataset.stops = [...tags].map((tag) => trackForTag[tag]).filter(Boolean).join(" ");
+      const header = node("header");
+      const heading = node("h3");
+      heading.append(node("span", position.role));
+      const company = node("p", "", "company");
+      company.append(node("strong", position.employer));
+      header.append(node("p", position.dates, "when"), heading, company);
+      article.append(header);
+
+      if (points.length) {
+        const list = node("ul", "", "points");
+        for (const point of points) {
+          const item = node("li", "", `on-${selected?.id ?? trackForTag[point.tracks[0]]}`);
+          item.append(node("p", point.text));
+          list.append(item);
+        }
+        article.append(list);
+      } else {
+        article.append(node("p", `No ${selected.label.toLowerCase()} responsibilities listed for this role.`, "none"));
+      }
+      visiblePoints += points.length;
+      career.append(article);
+      if (index < positions.length - 1) {
+        const spacer = node("div", "", "band");
+        spacer.dataset.band = "";
+        spacer.setAttribute("aria-hidden", "true");
+        career.append(spacer);
+      }
+    });
+    document.getElementById("experience-status").textContent = `${visiblePoints} responsibilities shown.`;
+    document.querySelector(".journey").dispatchEvent(new Event("trackchange"));
+  }
+
+  for (const track of hiringTracks) {
+    const item = node("li", "", `on-${track.id}`);
+    const button = node("button", track.label);
+    button.type = "button";
+    button.dataset.lineLabel = track.id;
+    button.setAttribute("aria-controls", "career");
+    button.addEventListener("click", () => showTrack(activeTrack === track ? null : track));
+    item.append(button);
+    controls.append(item);
+  }
+  reset.addEventListener("click", () => {
+    const selectedButton = controls.querySelector(`[data-line-label="${activeTrack.id}"]`);
+    showTrack(null);
+    if (selectedButton.getBoundingClientRect().bottom > 0) selectedButton.focus();
+  });
+  const pickerObserver = new IntersectionObserver(([entry]) => {
+    pickerAboveScreen = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    showResetButton();
+  }, { rootMargin: "-90px 0px 0px" });
+  pickerObserver.observe(picker);
+  showTrack(hiringTracks.find((track) => track.id === new URLSearchParams(location.search).get("for")) ?? null);
+
+  const contact = document.getElementById("contact-form");
+  const draft = document.getElementById("open-draft");
+  const draftStatus = document.getElementById("draft-status");
+  contact.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = new FormData(contact);
+    const name = fields.get("name").trim();
+    const subject = fields.get("subject").trim();
+    const message = fields.get("message").trim();
+    if (name.length < 2 || !subject || message.length < 10) {
+      draftStatus.textContent = "Enter your name, a subject, and at least 10 characters in the message.";
+      return;
+    }
+    const body = `${message}\n\n${name}\n${fields.get("email").trim()}`;
+    draft.href = `mailto:${person.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    draft.hidden = false;
+    draftStatus.textContent = "Your email draft is ready to open.";
+    draft.focus();
+  });
+  contact.addEventListener("input", () => {
+    draft.hidden = true;
+    draftStatus.textContent = "Review and send the draft from your email app.";
+  });
 }
 
-pipelineRun.addEventListener("click", () => {
-  clearTimeout(timer);
-  const selected = document.querySelector('input[name="fault"]:checked').value;
-  failure = selected === "none" ? -1 : Number(selected);
-  step = 0;
-  paused = false;
-  pipelinePause.disabled = false;
-  pipelinePause.textContent = "Pause";
-  stageNodes.forEach((_, index) => stageStatus(index, "Waiting", "idle"));
-  runStep();
-});
-pipelinePause.addEventListener("click", () => {
-  paused = !paused;
-  if (paused) {
-    clearTimeout(timer);
-    stageStatus(step, "Paused", "running");
-    pipelineStatus.textContent = "Pipeline paused.";
-    pipelinePause.textContent = "Resume";
-  } else {
-    pipelinePause.textContent = "Pause";
-    runStep();
-  }
-});
+if (window.portfolio) {
+  // Retain links to the former About section.
+  if (location.hash === "#about") location.replace("about.html");
+  setupPortfolio(window.portfolio);
+}

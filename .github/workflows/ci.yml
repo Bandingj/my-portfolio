@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          node --check public/content.js
-          node --check public/app.js
-          node --check public/cloud.js
+          for script in public/*.js public/vendor/*.js; do
+            node --check "$script" || exit 1
+          done
           node -e "JSON.parse(require('node:fs').readFileSync('vercel.json', 'utf8'))"

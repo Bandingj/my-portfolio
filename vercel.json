@@ -2,12 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
-  "redirects": [
+  "rewrites": [
     {
       "source": "/about",
-      "destination": "/#about",
-      "permanent": false
-    },
+      "destination": "/about.html"
+    }
+  ],
+  "redirects": [
     {
       "source": "/work",
       "destination": "/#projects",

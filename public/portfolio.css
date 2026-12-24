@@ -1,0 +1,56 @@
+[hidden] {
+  display: none !important;
+}
+
+#experience h2 {
+  margin-bottom: 12px;
+}
+
+#experience .job {
+  z-index: 1;
+}
+
+.picker li, .route, .riding button {
+  position: relative;
+}
+
+.route {
+  position: absolute;
+}
+
+.stage-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.draft-status {
+  color: var(--soft);
+}
+
+@media (max-width: 425px) {
+  .hero .roles {
+    font-size: clamp(.49em, 6.4vw, .68em);
+  }
+  .labels span {
+    font-size: .73rem;
+  }
+}
+
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 31;
+  padding: 8px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(-160%);
+}
+.skip:focus {
+  transform: none;
+}

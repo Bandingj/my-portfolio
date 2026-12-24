@@ -13,17 +13,18 @@ Open [the local preview](http://127.0.0.1:8780/).
 ## Edit the project
 
 - `content.js` contains the experience, case studies, certifications and tools.
-- `index.html` contains the introduction, About section and page structure.
-- `styles.css` defines the color themes, layout and typography.
-- `app.js` controls the filters, case studies, guides, email drafts and release-pipeline demo.
-- `cloud.js` renders the original cloud diagram and its in-browser simulation.
+- `index.html` contains the homepage, and `about.html` contains the biography.
+- `styles.css` and `portfolio.css` define the layout, themes, and typography.
+- `app.js` controls theme, navigation, hiring filters, and email drafts.
+- `projects.js` and `projects.css` control the project cards, case studies, and technical notes.
+- `cloud.js`, `journey.js`, `pipeline.js`, and `about.js` run the visual demos and animations.
 
-The tool strip cycles through bundled [Devicon](https://devicon.dev/) logos. Pause it using its motion button or hover over it. Browsers set to reduce motion show a static row of badges. Product marks belong to their respective owners; the Devicon license and source are included in the logo folder.
+The tool strip pauses on hover. Browsers set to reduce motion show a static row of badges. Product marks belong to their respective owners.
 
-The simulations use local browser state. The contact form prepares a mail draft for review in the visitor’s email app. The included original résumé contains its original contact details. Review the content and remove the preview’s noindex directive before choosing to publish this project.
+The simulations use local browser state. The contact form prepares a mail draft for review in the visitor’s email app.
 
-The layout and interaction ideas were informed by [Akuphe Cloud](https://akuphecloud.com/). Projects and credentials come from Banding’s CV. Case studies describe employer work at a high level. The project includes no third-party testimonials, project repositories or donation links.
+The layout and cloud visualization adapt [Akuphe Cloud](https://akuphecloud.com/) with permission. The bundled Three.js and Overpass licenses are in `public/vendor/` and `public/assets/`. The case studies, experience, and credentials are Banding’s.
 
 ## Deployment
 
-Vercel serves the static site from `public/` on the existing portfolio project. Prior page routes redirect to the corresponding sections, and the original CV remains available at its previous address.
+Vercel serves the static site from `public/`. The About page is available at `/about`. Prior work and contact routes still lead to their corresponding sections, and the original CV remains available at its previous address.

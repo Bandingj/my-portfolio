@@ -1,167 +1,705 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-mode="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Banding Drammeh Jawara, Cloud and DevOps Engineer in Germany. AWS infrastructure, automation, security and reliability.">
-  <title>Banding Drammeh Jawara | Cloud &amp; DevOps Engineer</title>
+  <title>Banding Drammeh Jawara, Cloud and DevOps Engineer</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="projects.css">
   <script defer src="content.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="journey.js"></script>
+  <script defer src="pipeline.js"></script>
+  <script defer src="vendor/three-renderer.js"></script>
+  <script defer src="vendor/cloud-model.js"></script>
   <script defer src="cloud.js"></script>
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#top"><span aria-hidden="true">B<span>J</span></span> Banding Jawara</a>
-      <nav id="menu" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-      <div class="header-actions">
-        <button id="theme" class="icon-button" aria-label="Switch to light mode" type="button"><span aria-hidden="true">◐</span></button>
-        <button id="mobile-nav" class="icon-button" aria-controls="menu" aria-expanded="false" type="button">Menu</button>
-      </div>
-    </div>
-  </header>
-  <main id="content">
-    <section class="wrap hero" id="top" aria-labelledby="name">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> Germany · Cloud &amp; DevOps</p>
-        <h1 id="name">Banding<br>Drammeh Jawara</h1>
-        <div class="specialty-line">
-          <p class="hero-role" id="specialty">
-            <span data-track="security">Cloud Security &amp; Reliability</span>
-            <span data-track="database" aria-hidden="true">Database Infrastructure</span>
-            <span data-track="iac" aria-hidden="true">Infrastructure as Code</span>
-            <span data-track="delivery" aria-hidden="true">CI/CD &amp; Automation</span>
-            <span data-track="platform" aria-hidden="true">Platform Engineering</span>
-            <span data-track="cloud" aria-hidden="true">Cloud Engineering</span>
-          </p>
-          <button class="icon-button specialty-motion" id="specialty-motion" type="button" aria-controls="specialty" aria-label="Pause specialty rotation" title="Pause specialty rotation" hidden><span aria-hidden="true">Ⅱ</span></button>
-        </div>
-        <p class="intro">I provision AWS environments with Terraform, automate releases, and secure cloud workloads. I bring 6+ years of experience across infrastructure, delivery, and operations.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#contact">Hire me <span aria-hidden="true">↗</span></a>
-          <a class="button outline resume" href="assets/Banding_Drammeh_Jawara_CV_English.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
-          <a class="inline-link" href="https://www.linkedin.com/in/banding-drammeh-jawara-738312225/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <figure class="cloud-panel" aria-labelledby="cloud-label">
-        <div class="lab-header"><span id="cloud-label"><i class="dot"></i> Cloud platform simulator</span><span class="lab-meta">AWS · 3 ZONES</span></div>
-        <div class="canvas-wrap">
-          <canvas id="cloud" width="780" height="420" aria-hidden="true"></canvas>
-          <div class="legend"><span><i></i> Routed</span><span><i></i> Filtered</span><span><i></i> Offline</span></div>
-        </div>
-        <figcaption class="lab-bottom">
-          <p>Traffic flows through an edge filter and load balancer to healthy nodes across three availability zones.</p>
-          <div class="lab-actions"><button class="button outline" id="test-traffic" type="button">Send test traffic</button><button class="button outline" id="toggle-node" type="button">Take a node offline</button><button class="icon-button lab-pause" id="cloud-pause" type="button" aria-label="Pause animation" title="Pause animation">Ⅱ</button></div>
-          <p id="cloud-status" class="lab-status" role="status">9 of 9 nodes healthy · 0 test requests filtered</p>
-        </figcaption>
-      </figure>
-    </section>
-
-    <section class="tool-band" aria-labelledby="tool-heading">
-      <div class="wrap">
-        <div class="tool-band-top">
-          <h2 id="tool-heading">Tools I work with</h2>
-          <button id="tools-motion" class="button outline tool-motion" type="button" aria-controls="tool-strip" hidden>Pause motion</button>
-        </div>
-        <div class="tool-window" id="tool-strip">
-          <div class="tool-track">
-            <ul class="tool-group" id="tool-badges"></ul>
-            <ul class="tool-group tool-repeat" id="tool-badges-repeat" aria-hidden="true"></ul>
+  <a class="skip" href="#top">Skip to content</a>
+  <div class="site">
+    <header class="bar">
+<div class="wrap"><a class="name" href="#top">Banding Jawara</a>
+<nav id="menu" class="" aria-label="Main"><a href="#experience">Experience</a><a href="about.html">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+</nav>
+<button type="button" class="mode" aria-label="Switch between light and dark">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.4">
+</circle>
+<path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor">
+</path>
+</svg>
+</button>
+<button type="button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+</div>
+</header>
+    <main id="top">
+      <section class="hero wrap">
+        <div class="intro">
+          <h1>Hi, I’m <span>Banding Drammeh Jawara</span><span class="roles"><span class="sr-only">Cloud Engineer, DevOps Engineer, DevSecOps Engineer, Site Reliability Engineer, Platform Engineer, Cloud Security Engineer</span><span aria-hidden="true" class="on-cloud now">Cloud Engineer</span><span aria-hidden="true" class="on-devops">DevOps Engineer</span><span aria-hidden="true" class="on-security">DevSecOps Engineer</span><span aria-hidden="true" class="on-sre">Site Reliability Engineer</span><span aria-hidden="true" class="on-platform">Platform Engineer</span><span aria-hidden="true" class="on-security past">Cloud Security Engineer</span></span></h1>
+          <p>I provision AWS environments with Terraform, automate releases, and secure cloud workloads. I bring 6+ years of experience across infrastructure, delivery, and operations.</p>
+          <div class="actions">
+            <a class="button" href="#contact">Hire me</a>
+            <a class="button quiet" href="assets/Banding_Drammeh_Jawara_CV_English.pdf" download>Download CV</a>
+            <a class="button quiet" href="https://www.linkedin.com/in/banding-drammeh-jawara-738312225/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="platform">
+<div class="stage"><canvas aria-label="A 3D model of a cloud platform. Traffic passes AWS Shield, AWS WAF and a load balancer to twelve servers in three zones, watched by GuardDuty" role="img"></canvas>
+<div class="labels" aria-hidden="true"><span>Visitors</span><span><i>AWS </i>Shield</span><span><i>AWS </i>WAF</span><span>Load balancer</span><span>GuardDuty</span><span>Zone A</span><span>Zone B</span><span>Zone C</span>
+</div>
+</div>
+<div class="console">
+<div>
+<button type="button">Launch an attack</button>
+<button type="button" class="second">Take a server down</button>
+</div><p><strong>12 of 12 servers healthy, 0 attacks blocked</strong><span aria-live="off">Red requests are attacks. Watch where they stop.</span></p>
+</div>
+</div>
+      </section>
 
-    <section class="wrap section" id="experience" aria-labelledby="experience-title">
-      <div class="hiring-picker">
-        <div class="section-head"><h2 id="hiring-title">What are you hiring for?</h2><p>Choose a role to see the experience that fits your team.</p></div>
-        <div class="role-filters" id="role-filters" role="group" aria-labelledby="hiring-title"></div>
-      </div>
-      <div class="experience-heading">
-        <h2 id="experience-title">Experience</h2>
-        <p class="result-count" id="role-status" role="status"></p>
-      </div>
-      <div id="career" class="career"></div>
-    </section>
+      <div class="marquee" id="tools" role="group" aria-label="Tools I work with"></div>
 
-    <section class="section about-section" id="about">
-      <div class="wrap about-layout">
-        <figure class="portrait"><img src="assets/portrait.webp" alt="Banding Drammeh Jawara" width="674" height="694" loading="lazy"><figcaption>Banding Drammeh Jawara <span>Germany</span></figcaption></figure>
-        <div class="about-copy">
-          <h2>About me</h2>
-          <p class="about-lead"><strong>I’m a Cloud &amp; DevOps Engineer based in Germany with 6+ years of experience designing, securing, and operating AWS infrastructure.</strong> My work at codecentric AG, Olam, and MTN spans infrastructure as code, automated software delivery, cloud security, and day-to-day operations.</p>
-          <p>At codecentric AG, I used Terraform to standardize AWS networking, compute, databases, and storage across development, staging, and production. I also applied consistent security policies across multiple AWS accounts with AWS Organizations and Control Tower. This work reduced time spent on manual deployments and helped teams maintain a common security and compliance baseline.</p>
-          <p>I build CI/CD pipelines with GitHub Actions and Jenkins and integrate automated quality and security checks before release. I’ve deployed containerized applications to Amazon EKS and configured horizontal pod autoscaling so workloads can respond to changes in demand. At Olam, I brought together Prometheus metrics, Grafana dashboards, and centralized ELK logs to help engineers detect issues earlier and investigate incidents.</p>
-          <p>At MTN, I helped cut release cycles by about half by automating application builds, tests, and deployments. I also supported Kubernetes workloads and contributed to lower AWS costs by helping match resources to workload needs and tracking cloud budgets.</p>
-          <p class="about-principle"><strong>My approach is to define infrastructure in code, check security before release, and use metrics and logs to understand what happens in production.</strong> That gives teams a clear way to review changes, investigate issues, and improve the systems they operate.</p>
-          <dl class="metrics">
-            <div><dt>6+</dt><dd>Years in cloud and DevOps</dd></div>
-            <div><dt>30%</dt><dd>Less manual deployment time</dd></div>
-            <div><dt>20%</dt><dd>Fewer critical security findings</dd></div>
-            <div><dt>≈50%</dt><dd>Shorter release cycles</dd></div>
-          </dl>
+      <div class="journey wrap">
+        <div class="picker" role="group" aria-labelledby="picker-title">
+          <h2 id="picker-title">What are you hiring for?</h2>
+          <p>Pick a line to see only that experience.</p>
+          <ul id="hiring-tracks"></ul>
         </div>
+        <section id="experience" aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
+          <p class="sr-only" id="experience-status" role="status"></p>
+          <div id="career"></div>
+        </section>
       </div>
-    </section>
 
-    <section class="wrap section" id="projects">
-      <div class="section-head"><p class="eyebrow">Case studies</p><h2>Selected projects</h2><p>Explore what I built and the outcomes each project produced.</p></div>
-      <div class="project-filters" id="project-filters" aria-label="Filter projects"></div>
-      <p id="project-count" class="result-count" aria-live="polite"></p>
-      <div class="projects" id="project-grid"></div>
-      <button class="button outline" id="project-more" aria-expanded="false" aria-controls="project-grid" type="button">Show all projects</button>
-      <div class="notes"><h3>Technical notes</h3><div id="guides" class="guide-list"></div></div>
-    </section>
+      <section class="wrap section" id="projects">
+        <div class="section-head"><p class="eyebrow">Case studies</p><h2>Selected projects</h2><p>Explore what I built and the outcomes each project produced.</p></div>
+        <div class="project-filters" id="project-filters" aria-label="Filter projects"></div>
+        <p id="project-count" class="result-count" aria-live="polite"></p>
+        <div class="projects" id="project-grid"></div>
+        <button class="button outline" id="project-more" aria-expanded="false" aria-controls="project-grid" type="button">Show all projects</button>
+        <div class="notes"><h3>Technical notes</h3><div id="guides" class="guide-list"></div></div>
+      </section>
 
-    <section class="section secondary" id="toolkit">
-      <div class="wrap"><div class="section-head"><h2>Toolkit</h2><p>Tools and practices I use to build, release, and operate cloud infrastructure.</p></div>
-        <div class="toolkit-grid" id="toolkit-grid"></div>
-      </div>
-    </section>
-
-    <section class="wrap section credential-section" id="credentials">
-      <div><h2>Certifications</h2><ul class="certificates" id="certificates"></ul></div>
-      <div class="education"><h2>Education &amp; languages</h2><p><strong>B.Sc. Computer Science</strong><br>2015–2020</p><p><strong>English</strong> · Fluent<br><strong>German</strong> · C1</p></div>
-    </section>
-
-    <section class="section secondary" id="contact">
-      <div class="wrap contact-layout">
-        <div class="section-head">
-          <p class="eyebrow">Contact</p><h2>Let’s talk cloud infrastructure.</h2><p>Reach out about a Cloud &amp; DevOps role or an AWS infrastructure project.</p>
-          <div class="contact-links"><a href="mailto:bandingjawara18@gmail.com">bandingjawara18@gmail.com</a><a href="https://www.linkedin.com/in/banding-drammeh-jawara-738312225/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="resume" href="assets/Banding_Drammeh_Jawara_CV_English.pdf" download>Download CV ↓</a></div>
+      <section id="toolkit" class="toolkit">
+        <div class="wrap">
+          <h2>Toolkit</h2>
+          <dl id="toolkit-items"></dl>
+          <div class="languages">
+            <h3>I code in these languages</h3>
+            <ul><li>Python</li><li>Bash</li><li>SQL</li></ul>
+            <p>I work on <strong>Linux and Windows Server</strong>.</p>
+          </div>
         </div>
-        <form id="contact-form">
-          <div class="form-pair"><label>Name<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label></div>
-          <label>Subject<input name="subject" required maxlength="140"></label>
-          <label>Message<textarea name="message" rows="5" required minlength="10" maxlength="2000"></textarea></label>
-          <button type="submit" class="button primary">Prepare email draft <span aria-hidden="true">↗</span></button>
-          <p class="form-note" id="draft-status" role="status">Review and send the draft from your email app.</p>
-          <a id="open-draft" class="inline-link" hidden>Open email draft ↗</a>
-        </form>
-      </div>
-    </section>
+      </section>
 
-    <section class="wrap section" id="delivery-lab">
-      <div class="section-head"><p class="eyebrow">Interactive demo</p><h2>Release pipeline</h2><p>Introduce a failed check and watch the simulated release stop before it reaches production.</p></div>
-      <div class="pipeline-panel">
-        <ol class="pipeline" id="pipeline"></ol>
-        <fieldset><legend>Test a release condition</legend>
-          <label><input type="radio" name="fault" value="none" checked> Clean change</label><label><input type="radio" name="fault" value="1"> Missing approval</label><label><input type="radio" name="fault" value="2"> Quality check fails</label><label><input type="radio" name="fault" value="4"> Smoke test fails</label>
-        </fieldset>
-        <div class="lab-actions"><button class="button primary" id="release-run" type="button">Run pipeline</button><button class="button outline" id="release-pause" type="button" disabled>Pause</button></div>
-        <p id="pipeline-status" class="lab-status" role="status">Ready to run. This demo uses simulated events.</p>
-      </div>
-    </section>
-  </main>
+      <section class="certs wrap" id="credentials">
+        <h2>Certifications</h2>
+        <div class="groups" id="certificate-groups"></div>
+        <div class="education">
+          <h2>Education &amp; languages</h2>
+          <div>
+            <p><strong>B.Sc. Computer Science</strong><span>2015–2020</span></p>
+            <p><span>English · Fluent</span><span>German · C1</span></p>
+          </div>
+        </div>
+      </section>
 
-  <footer><div class="wrap footer-inner"><span>Banding Drammeh Jawara · Cloud &amp; DevOps Engineer</span><a href="#top">Back to top ↑</a></div></footer>
-  <dialog id="detail-dialog" aria-labelledby="dialog-title">
-    <form method="dialog"><button class="icon-button dialog-close" aria-label="Close details" type="submit">×</button></form>
-    <div id="dialog-content"></div>
-  </dialog>
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <div>
+            <h2>Let’s talk cloud infrastructure.</h2>
+            <p>Reach out about a Cloud &amp; DevOps role or an AWS infrastructure project.</p>
+            <ul class="ways">
+              <li><a href="mailto:bandingjawara18@gmail.com">bandingjawara18@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/banding-drammeh-jawara-738312225/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="assets/Banding_Drammeh_Jawara_CV_English.pdf" download>Download CV</a></li>
+            </ul>
+          </div>
+          <form id="contact-form">
+            <label>Your name<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label>Subject<input name="subject" required maxlength="140"></label>
+            <label>Message<textarea name="message" rows="5" required minlength="10" maxlength="2000"></textarea></label>
+            <button class="button" type="submit">Prepare email draft</button>
+            <p class="draft-status" id="draft-status" role="status">Review and send the draft from your email app.</p>
+            <a id="open-draft" class="source" hidden>Open email draft ↗</a>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+<div class="pipeline wrap" id="delivery-lab" data-phase="live" data-paused="false"><h2>Nothing ships until it’s safe</h2><p class="sr-only">An animated pipeline. A change with a security problem is stopped by one of four checks, fixed, checked again, then built, scanned, deployed and tested until it is live.</p>
+<div class="boards">
+<svg class="board wide" viewBox="0 0 1240 350" aria-hidden="true">
+<path class="track" d="M46 185H84C150 185 128 50 200 50H410">
+</path>
+<path class="track" d="M46 185H84C150 185 128 140 200 140H410">
+</path>
+<path class="track" d="M46 185H84C150 185 128 230 200 230H410">
+</path>
+<path class="track" d="M46 185H84C150 185 128 320 200 320H410">
+</path>
+<path class="track" d="M410 50H556C628 50 606 185 672 185H700">
+</path>
+<path class="track" d="M410 140H556C628 140 606 185 672 185H700">
+</path>
+<path class="track" d="M410 230H556C628 230 606 185 672 185H700">
+</path>
+<path class="track" d="M410 320H556C628 320 606 185 672 185H700">
+</path>
+<path class="track" d="M700 185H802">
+</path>
+<path class="track" d="M802 185H904">
+</path>
+<path class="track" d="M904 185H1006">
+</path>
+<path class="track" d="M1006 185H1108">
+</path>
+<path class="track" d="M1108 185H1204">
+</path>
+<g class="run">
+<path class="done" d="M46 185H84C150 185 128 50 200 50H410" pathLength="1">
+</path>
+<path class="done" d="M46 185H84C150 185 128 140 200 140H410" pathLength="1">
+</path>
+<path class="done" d="M46 185H84C150 185 128 230 200 230H410" pathLength="1">
+</path>
+<path class="done" d="M46 185H84C150 185 128 320 200 320H410" pathLength="1">
+</path>
+<path class="done" d="M410 50H556C628 50 606 185 672 185H700" pathLength="1">
+</path>
+<path class="done" d="M410 140H556C628 140 606 185 672 185H700" pathLength="1">
+</path>
+<path class="done" d="M410 230H556C628 230 606 185 672 185H700" pathLength="1">
+</path>
+<path class="done" d="M410 320H556C628 320 606 185 672 185H700" pathLength="1">
+</path>
+<path class="done" d="M700 185H802" pathLength="1">
+</path>
+<path class="done" d="M802 185H904" pathLength="1">
+</path>
+<path class="done" d="M904 185H1006" pathLength="1">
+</path>
+<path class="done" d="M1006 185H1108" pathLength="1">
+</path>
+<path class="done" d="M1108 185H1204" pathLength="1">
+</path>
+</g>
+<path class="flow" d="M46 185H84C150 185 128 50 200 50H410">
+</path>
+<path class="flow" d="M46 185H84C150 185 128 140 200 140H410">
+</path>
+<path class="flow" d="M46 185H84C150 185 128 230 200 230H410">
+</path>
+<path class="flow" d="M46 185H84C150 185 128 320 200 320H410">
+</path>
+<path class="flow" d="M410 50H556C628 50 606 185 672 185H700">
+</path>
+<path class="flow" d="M410 140H556C628 140 606 185 672 185H700">
+</path>
+<path class="flow" d="M410 230H556C628 230 606 185 672 185H700">
+</path>
+<path class="flow" d="M410 320H556C628 320 606 185 672 185H700">
+</path>
+<path class="flow" d="M700 185H802">
+</path>
+<path class="flow" d="M802 185H904">
+</path>
+<path class="flow" d="M904 185H1006">
+</path>
+<path class="flow" d="M1006 185H1108">
+</path>
+<path class="flow" d="M1108 185H1204">
+</path>
+<path class="head" d="M46 185H84C150 185 128 50 200 50H410" pathLength="1">
+</path>
+<path class="head" d="M46 185H84C150 185 128 140 200 140H410" pathLength="1">
+</path>
+<path class="head" d="M46 185H84C150 185 128 230 200 230H410" pathLength="1">
+</path>
+<path class="head" d="M46 185H84C150 185 128 320 200 320H410" pathLength="1">
+</path>
+<path class="head" d="M410 50H556C628 50 606 185 672 185H700" pathLength="1">
+</path>
+<path class="head" d="M410 140H556C628 140 606 185 672 185H700" pathLength="1">
+</path>
+<path class="head" d="M410 230H556C628 230 606 185 672 185H700" pathLength="1">
+</path>
+<path class="head" d="M410 320H556C628 320 606 185 672 185H700" pathLength="1">
+</path>
+<path class="head" d="M700 185H802" pathLength="1">
+</path>
+<path class="head" d="M802 185H904" pathLength="1">
+</path>
+<path class="head" d="M904 185H1006" pathLength="1">
+</path>
+<path class="head" d="M1006 185H1108" pathLength="1">
+</path>
+<path class="head" d="M1108 185H1204" pathLength="1">
+</path>
+<g class="station" data-state="ok">
+<g transform="translate(46 185)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name" x="46" y="152" text-anchor="middle">Commit</text><text x="46" y="230" text-anchor="middle">GitHub</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(410 50)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="410" y="21" text-anchor="middle"><tspan class="name">Secrets</tspan><tspan dx="8">GitGuardian</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(410 140)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="410" y="111" text-anchor="middle"><tspan class="name">Code</tspan><tspan dx="8">Semgrep</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(410 230)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="410" y="201" text-anchor="middle"><tspan class="name">Dependencies</tspan><tspan dx="8">Snyk</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(410 320)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="410" y="291" text-anchor="middle"><tspan class="name">Infrastructure</tspan><tspan dx="8">Checkov</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(700 185)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name" x="700" y="152" text-anchor="middle">Policy</text><text x="700" y="230" text-anchor="middle">OPA</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(802 185)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name" x="802" y="152" text-anchor="middle">Build</text><text x="802" y="230" text-anchor="middle">Docker</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(904 185)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name" x="904" y="152" text-anchor="middle">Image scan</text><text x="904" y="230" text-anchor="middle">Trivy</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(1006 185)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name" x="1006" y="152" text-anchor="middle">Deploy</text><text x="1006" y="230" text-anchor="middle">Argo CD</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(1108 185)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name" x="1108" y="152" text-anchor="middle">Live test</text><text x="1108" y="230" text-anchor="middle">OWASP ZAP</text>
+</g>
+<g class="station last" data-state="ok">
+<g transform="translate(1204 185)">
+<circle class="ring" r="24" style="animation-delay:0s">
+</circle>
+<circle class="ring" r="24" style="animation-delay:0.5s">
+</circle>
+<circle class="ring" r="24" style="animation-delay:1s">
+</circle>
+<g class="body">
+<circle class="disc" r="24">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name" x="1204" y="145" text-anchor="middle">Live</text><text x="1204" y="237" text-anchor="middle">Production</text>
+</g>
+</svg>
+<svg class="board tall" viewBox="0 0 350 628" aria-hidden="true">
+<path class="track" d="M40 34V188">
+</path>
+<path class="track" d="M40 34V48C40 112 130 72 130 136V188">
+</path>
+<path class="track" d="M40 34V48C40 112 220 72 220 136V188">
+</path>
+<path class="track" d="M40 34V48C40 112 310 72 310 136V188">
+</path>
+<path class="track" d="M40 188V330">
+</path>
+<path class="track" d="M130 188V240C130 300 40 262 40 322V330">
+</path>
+<path class="track" d="M220 188V240C220 300 40 262 40 322V330">
+</path>
+<path class="track" d="M310 188V240C310 300 40 262 40 322V330">
+</path>
+<path class="track" d="M40 330V382">
+</path>
+<path class="track" d="M40 382V434">
+</path>
+<path class="track" d="M40 434V486">
+</path>
+<path class="track" d="M40 486V538">
+</path>
+<path class="track" d="M40 538V596">
+</path>
+<g class="run">
+<path class="done" d="M40 34V188" pathLength="1">
+</path>
+<path class="done" d="M40 34V48C40 112 130 72 130 136V188" pathLength="1">
+</path>
+<path class="done" d="M40 34V48C40 112 220 72 220 136V188" pathLength="1">
+</path>
+<path class="done" d="M40 34V48C40 112 310 72 310 136V188" pathLength="1">
+</path>
+<path class="done" d="M40 188V330" pathLength="1">
+</path>
+<path class="done" d="M130 188V240C130 300 40 262 40 322V330" pathLength="1">
+</path>
+<path class="done" d="M220 188V240C220 300 40 262 40 322V330" pathLength="1">
+</path>
+<path class="done" d="M310 188V240C310 300 40 262 40 322V330" pathLength="1">
+</path>
+<path class="done" d="M40 330V382" pathLength="1">
+</path>
+<path class="done" d="M40 382V434" pathLength="1">
+</path>
+<path class="done" d="M40 434V486" pathLength="1">
+</path>
+<path class="done" d="M40 486V538" pathLength="1">
+</path>
+<path class="done" d="M40 538V596" pathLength="1">
+</path>
+</g>
+<path class="flow" d="M40 34V188">
+</path>
+<path class="flow" d="M40 34V48C40 112 130 72 130 136V188">
+</path>
+<path class="flow" d="M40 34V48C40 112 220 72 220 136V188">
+</path>
+<path class="flow" d="M40 34V48C40 112 310 72 310 136V188">
+</path>
+<path class="flow" d="M40 188V330">
+</path>
+<path class="flow" d="M130 188V240C130 300 40 262 40 322V330">
+</path>
+<path class="flow" d="M220 188V240C220 300 40 262 40 322V330">
+</path>
+<path class="flow" d="M310 188V240C310 300 40 262 40 322V330">
+</path>
+<path class="flow" d="M40 330V382">
+</path>
+<path class="flow" d="M40 382V434">
+</path>
+<path class="flow" d="M40 434V486">
+</path>
+<path class="flow" d="M40 486V538">
+</path>
+<path class="flow" d="M40 538V596">
+</path>
+<path class="head" d="M40 34V188" pathLength="1">
+</path>
+<path class="head" d="M40 34V48C40 112 130 72 130 136V188" pathLength="1">
+</path>
+<path class="head" d="M40 34V48C40 112 220 72 220 136V188" pathLength="1">
+</path>
+<path class="head" d="M40 34V48C40 112 310 72 310 136V188" pathLength="1">
+</path>
+<path class="head" d="M40 188V330" pathLength="1">
+</path>
+<path class="head" d="M130 188V240C130 300 40 262 40 322V330" pathLength="1">
+</path>
+<path class="head" d="M220 188V240C220 300 40 262 40 322V330" pathLength="1">
+</path>
+<path class="head" d="M310 188V240C310 300 40 262 40 322V330" pathLength="1">
+</path>
+<path class="head" d="M40 330V382" pathLength="1">
+</path>
+<path class="head" d="M40 382V434" pathLength="1">
+</path>
+<path class="head" d="M40 434V486" pathLength="1">
+</path>
+<path class="head" d="M40 486V538" pathLength="1">
+</path>
+<path class="head" d="M40 538V596" pathLength="1">
+</path>
+<g class="station" data-state="ok">
+<g transform="translate(40 34)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="76" y="40"><tspan class="name">Commit</tspan><tspan dx="9">GitHub</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(40 188)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name over" x="40" y="158" text-anchor="middle">Secrets</text><text class="over" x="40" y="230" text-anchor="middle">GitGuardian</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(130 188)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name over" x="130" y="158" text-anchor="middle">Code</text><text class="over" x="130" y="230" text-anchor="middle">Semgrep</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(220 188)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name over" x="220" y="158" text-anchor="middle">Libraries</text><text class="over" x="220" y="230" text-anchor="middle">Snyk</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(310 188)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text class="name over" x="310" y="158" text-anchor="middle">Infra</text><text class="over" x="310" y="230" text-anchor="middle">Checkov</text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(40 330)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="76" y="336"><tspan class="name">Policy</tspan><tspan dx="9">OPA</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(40 382)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="76" y="388"><tspan class="name">Build</tspan><tspan dx="9">Docker</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(40 434)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="76" y="440"><tspan class="name">Image scan</tspan><tspan dx="9">Trivy</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(40 486)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="76" y="492"><tspan class="name">Deploy</tspan><tspan dx="9">Argo CD</tspan></text>
+</g>
+<g class="station" data-state="ok">
+<g transform="translate(40 538)">
+<g class="body">
+<circle class="disc" r="17">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="76" y="544"><tspan class="name">Live test</tspan><tspan dx="9">OWASP ZAP</tspan></text>
+</g>
+<g class="station last" data-state="ok">
+<g transform="translate(40 596)">
+<circle class="ring" r="24" style="animation-delay:0s">
+</circle>
+<circle class="ring" r="24" style="animation-delay:0.5s">
+</circle>
+<circle class="ring" r="24" style="animation-delay:1s">
+</circle>
+<g class="body">
+<circle class="disc" r="24">
+</circle>
+<circle class="spin" r="17" pathLength="1">
+</circle>
+<path class="tick" d="M-7 .5l5 5 9-10">
+</path>
+<path class="cross" d="M-6-6l12 12M6-6l-12 12">
+</path>
+</g>
+</g><text x="82" y="602"><tspan class="name">Live</tspan><tspan dx="9">Production</tspan></text>
+</g>
+</svg>
+</div>
+<div class="story"><p class="status">Live. The problem never reached production.</p>
+<div class="diff" data-struck="true"><p>.github/workflows/deploy.yml</p><code class="before"><i>-</i><span>aws-access-key-id: AKIA••••••••••••</span></code><code class="after"><i>+</i><span><span class="typed">role-to-assume: ${{ vars.DEPLOY_ROLE }}</span><span class="untyped"></span></span></code>
+</div>
+</div>
+<div class="breakers" role="group" aria-label="Break the pipeline"><span>Break it yourself</span>
+<button type="button" aria-pressed="true">Leaked key</button>
+<button type="button" aria-pressed="false">Unsafe query</button>
+<button type="button" aria-pressed="false">Old library</button>
+<button type="button" aria-pressed="false">Public bucket</button>
+<button type="button" class="hold">Pause</button>
+</div>
+</div>
+<div class="fine wrap">
+    <span>© <time class="year">2026</time> Banding Drammeh Jawara, Germany</span>
+<nav aria-label="Profiles">
+      <a href="https://github.com/Bandingj" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/banding-drammeh-jawara-738312225/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</nav>
+</div>
+</footer>
+    <div class="riding" aria-hidden="true">
+      <span></span><button type="button" tabindex="-1">Show everything</button>
+    </div>
+    <dialog id="detail-dialog" aria-labelledby="dialog-title">
+      <form method="dialog"><button class="icon-button dialog-close" aria-label="Close details" type="submit">×</button></form>
+      <div id="dialog-content"></div>
+    </dialog>
+  </div>
   <noscript><p class="wrap">Enable JavaScript to use the simulations and filters. You can still read the introduction and download the CV.</p></noscript>
 </body>
 </html>
