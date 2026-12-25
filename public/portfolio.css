@@ -1,3 +1,38 @@
+:root {
+  --page-background: #f3f8f6;
+  --page-glow: #5aa78a40;
+}
+
+:root[data-mode="dark"] {
+  --page-background: #0c2024;
+  --page-glow: #28786866;
+}
+
+body {
+  background: radial-gradient(ellipse 66rem 40rem at 22% 0, var(--page-glow), transparent 76%),
+    var(--page-background);
+}
+
+.bar {
+  background: var(--page-background);
+}
+
+.me {
+  background: radial-gradient(ellipse 62rem 40rem at 18% 0, #205d50, transparent 76%),
+    #10272a;
+}
+
+.home-portrait {
+  --portrait-size: clamp(72px, 7vw, 104px);
+  display: block;
+  inline-size: var(--portrait-size);
+  block-size: var(--portrait-size);
+  margin-bottom: clamp(16px, 2.1vw, 25px);
+  border: 2px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 [hidden] {
   display: none !important;
 }
